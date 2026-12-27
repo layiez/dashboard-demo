@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sample Data Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,Arial,Helvetica,sans-serif}
+body{min-height:100vh;background:#eef3f6;color:#12212b;overflow:hidden}
+.top{height:86px;background:#0d2b36;color:#fff;display:flex;align-items:center;gap:22px;padding:0 38px}
+.logo{width:46px;height:46px;border-radius:12px;background:#18b7a6;display:grid;place-items:center;font-size:25px;font-weight:800}
+.top h1{font-size:30px;letter-spacing:-.4px}
+.top p{color:#b9d6dd;font-size:15px;margin-top:3px}
+.badge{margin-left:auto;background:#173f4d;border:1px solid #2b5d6e;color:#c9f5ee;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.wrap{padding:26px 38px;max-width:1280px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #dce6eb;border-radius:18px;padding:20px 22px;box-shadow:0 8px 24px rgba(18,50,65,.06)}
+.kpi small{color:#647b87;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.kpi b{display:block;font-size:37px;margin:8px 0 5px;letter-spacing:-1px}
+.up{color:#0a9b7d;font-weight:800}.down{color:#d95d5d;font-weight:800}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:18px}
+h2{font-size:19px;margin-bottom:4px}.sub{color:#647b87;font-size:14px;margin-bottom:14px}
+.bars{display:flex;align-items:end;gap:14px;height:230px;padding:18px 8px 0;border-bottom:2px solid #e3ebef}
+.bar{flex:1;background:linear-gradient(#20c4b2,#0d8f9e);border-radius:9px 9px 0 0;position:relative}
+.bar span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#35505e}
+.labels{display:flex;gap:14px;padding-top:9px}.labels span{flex:1;text-align:center;color:#647b87;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #e7eef2;font-size:16px}
+.row:last-child{border:0}.pill{background:#e7f7f4;color:#087f6f;border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px}
+.filters{display:flex;gap:12px;margin-bottom:18px}
+.filter{background:#fff;border:1.5px solid #cbd9e0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;color:#35505e}
+.filter.on{background:#0d2b36;color:#fff;border-color:#0d2b36}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;color:#647b87;font-size:13px;letter-spacing:.07em;text-transform:uppercase;padding:12px 10px;border-bottom:2px solid #e3ebef}
+td{padding:15px 10px;border-bottom:1px solid #e7eef2}
+.donut{width:230px;height:230px;border-radius:50%;margin:12px auto;background:conic-gradient(#18b7a6 0 42%,#147d9e 42% 70%,#f2b84b 70% 87%,#d95d5d 87% 100%);display:grid;place-items:center}
+.donut i{width:132px;height:132px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;text-align:center;font-weight:800;font-size:24px;line-height:1.15}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:15px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.insight{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #e7eef2;font-size:16px;line-height:1.45}
+.insight:last-child{border:0}.num{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#e7f7f4;color:#087f6f;display:grid;place-items:center;font-weight:900}
+.progress{height:13px;background:#e7eef2;border-radius:999px;overflow:hidden;margin:9px 0 16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#18b7a6,#147d9e);border-radius:999px}
+.foot{position:static;padding:0 38px 22px;max-width:1280px;margin:auto;left:38px;right:38px;bottom:20px;display:flex;justify-content:space-between;color:#647b87;font-size:13px}
+.hidden{display:none}
+@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr!important}.top{flex-wrap:wrap;height:auto;padding:18px}.wrap{padding:18px}.filters{flex-wrap:wrap}table{font-size:14px}}
+.tabs{display:flex;gap:10px;max-width:1280px;margin:18px auto 0;padding:0 38px}.tab{border:1.5px solid #cbd9e0;background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;color:#35505e}.tab.on{background:#0d2b36;color:#fff;border-color:#0d2b36}.filter{cursor:pointer}.filter.on{background:#0d2b36;color:#fff}
+</style></head><body>
+<header class="top"><div class="logo">▦</div><div><h1 id="title">Sales Overview Dashboard</h1><p id="subtitle">CSV / API data, turned into one clear screen</p></div><div class="badge">Sample data</div></header>
+
+<nav class="tabs"><button class="tab on" data-v="1">Overview</button><button class="tab" data-v="2">Filters &amp; detail</button><button class="tab" data-v="3">KPI &amp; insights</button></nav>
+<main class="wrap" id="v1">
+<section class="kpis">
+<div class="card kpi"><small>Revenue</small><b>$128,430</b><span class="up">▲ 18.2%</span> vs last month</div>
+<div class="card kpi"><small>Orders</small><b>3,842</b><span class="up">▲ 9.4%</span> vs last month</div>
+<div class="card kpi"><small>Avg. order</small><b>$33.43</b><span class="up">▲ 4.1%</span> vs last month</div>
+<div class="card kpi"><small>Refund rate</small><b>1.8%</b><span class="down">▼ 0.3 pts</span> vs last month</div>
+</section>
+<section class="grid">
+<div class="card"><h2>Revenue by month</h2><p class="sub">Trend, comparison, and seasonality at a glance</p>
+<div class="bars">
+<div class="bar" style="height:46%"><span>62k</span></div><div class="bar" style="height:55%"><span>74k</span></div><div class="bar" style="height:51%"><span>69k</span></div><div class="bar" style="height:66%"><span>88k</span></div><div class="bar" style="height:73%"><span>97k</span></div><div class="bar" style="height:84%"><span>112k</span></div><div class="bar" style="height:96%"><span>128k</span></div>
+</div><div class="labels"><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div>
+<div class="card"><h2>Top channels</h2><p class="sub">Where revenue comes from</p>
+<div class="row"><span>Online store</span><b>$54,210</b><span class="pill">42%</span></div>
+<div class="row"><span>Marketplace</span><b>$35,960</b><span class="pill">28%</span></div>
+<div class="row"><span>Retail partners</span><b>$21,830</b><span class="pill">17%</span></div>
+<div class="row"><span>Direct sales</span><b>$16,430</b><span class="pill">13%</span></div>
+</div></section></main>
+
+<main class="wrap hidden" id="v2">
+<div class="filters"><div class="filter on">Last 30 days ▾</div><div class="filter">Channel: All ▾</div><div class="filter">Category: All ▾</div><div class="filter">Region: All ▾</div><div class="filter" style="margin-left:auto">Export CSV</div></div>
+<section class="grid" style="grid-template-columns:1.7fr 1fr;margin-top:0">
+<div class="card"><h2>Product performance</h2><p class="sub">Filter, sort, and drill into the rows that matter</p>
+<table><tr><th>Product</th><th>Orders</th><th>Revenue</th><th>Trend</th></tr>
+<tr><td><b>Starter Kit</b></td><td>1,204</td><td>$40,112</td><td class="up">▲ 22%</td></tr>
+<tr><td><b>Pro Bundle</b></td><td>864</td><td>$34,560</td><td class="up">▲ 14%</td></tr>
+<tr><td><b>Refill Pack</b></td><td>1,031</td><td>$20,620</td><td class="up">▲ 8%</td></tr>
+<tr><td><b>Travel Case</b></td><td>743</td><td>$14,860</td><td class="down">▼ 3%</td></tr>
+<tr><td><b>Gift Card</b></td><td>512</td><td>$18,278</td><td class="up">▲ 31%</td></tr></table></div>
+<div class="card"><h2>Revenue share</h2><p class="sub">Distribution by channel</p>
+<div class="donut"><i>$128k<br><small style="font-size:13px;color:#647b87">total</small></i></div>
+<div class="legend"><span><i class="dot" style="background:#18b7a6"></i>Online 42%</span><span><i class="dot" style="background:#147d9e"></i>Marketplace 28%</span><span><i class="dot" style="background:#f2b84b"></i>Retail 17%</span><span><i class="dot" style="background:#d95d5d"></i>Direct 13%</span></div>
+</div></section></main>
+
+<main class="wrap hidden" id="v3">
+<section class="kpis">
+<div class="card kpi"><small>Active users</small><b>24,918</b><span class="up">▲ 12.6%</span> this month</div>
+<div class="card kpi"><small>Conversion</small><b>4.7%</b><span class="up">▲ 0.6 pts</span> this month</div>
+<div class="card kpi"><small>Retention</small><b>68%</b><span class="up">▲ 3 pts</span> this month</div>
+<div class="card kpi"><small>Support tickets</small><b>312</b><span class="down">▼ 11%</span> this month</div>
+</section>
+<section class="grid">
+<div class="card"><h2>Goals this quarter</h2><p class="sub">Progress against targets, without spreadsheet hunting</p>
+<b>Revenue target</b><div class="progress"><i style="width:82%"></i></div>
+<b>New customers</b><div class="progress"><i style="width:64%"></i></div>
+<b>Repeat orders</b><div class="progress"><i style="width:71%"></i></div>
+<b>Refund reduction</b><div class="progress"><i style="width:45%"></i></div></div>
+<div class="card"><h2>Key insights</h2><p class="sub">The story behind the numbers</p>
+<div class="insight"><span class="num">1</span><span><b>Gift cards</b> grew fastest, up 31% month over month.</span></div>
+<div class="insight"><span class="num">2</span><span><b>Online store</b> remains the largest channel at 42% of revenue.</span></div>
+<div class="insight"><span class="num">3</span><span><b>Travel Case</b> is the only declining product and needs attention.</span></div>
+</div></section></main>
+
+<footer class="foot"><span>Built from CSV / API data with Python + web charts</span><span>Sample data for illustration — not a real client dashboard</span></footer>
+<script>
+const titles={1:['Sales Overview Dashboard','CSV / API data, turned into one clear screen'],2:['Interactive Filters & Detail Views','Slice the data by date, channel, category, and region'],3:['KPI Summary & Key Insights','Targets, progress, and the story behind the numbers']};
+function show(v){document.querySelectorAll('main').forEach(m=>m.classList.add('hidden'));document.getElementById('v'+v).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v==v));document.getElementById('title').textContent=titles[v][0];document.getElementById('subtitle').textContent=titles[v][1];}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+document.querySelectorAll('.filter').forEach(f=>{if(f.textContent.includes('Export'))f.onclick=()=>{const csv='product,orders,revenue\nStarter Kit,1204,40112\nPro Bundle,864,34560\nRefill Pack,1031,20620\nTravel Case,743,14860\nGift Card,512,18278\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sample-dashboard.csv';a.click();};});
+document.querySelectorAll('.filter').forEach(f=>{if(!f.onclick)f.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('on'));f.classList.add('on');};});
+show(new URLSearchParams(location.search).get('v')||'1');
+</script></body></html>
